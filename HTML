@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dark Cases</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: black;
+    color: white;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* الهاتف */
+.phone-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 2px solid #111;
+}
+
+.phone {
+    width: 250px;
+    height: 450px;
+    background: #111;
+    border-radius: 25px;
+    padding: 20px;
+    text-align: center;
+}
+
+.phone input {
+    width: 80%;
+    padding: 10px;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 18px;
+    background: black;
+    color: white;
+    border: 1px solid #333;
+}
+
+.phone button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #222;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#error {
+    color: red;
+    margin-top: 10px;
+}
+
+/* التسجيل */
+.recording-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.recording-btn {
+    padding: 20px 40px;
+    background: #111;
+    border: 1px solid #333;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/* DARK CASES */
+.dark-page {
+    display: none;
+    background: #222;
+    height: 100vh;
+    position: relative;
+}
+
+.dark-bg-text {
+    position: absolute;
+    font-size: 120px;
+    color: black;
+    opacity: 0.3;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* زر رجوع */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 10px 20px;
+    background: #000;
+    color: white;
+    border: 1px solid #333;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body oncontextmenu="return false">
+
+<div class="container" id="mainPage">
+
+    <!-- الهاتف -->
+    <div class="phone-section">
+        <div class="phone">
+            <h3>Enter Code</h3>
+            <input type="password" id="codeInput">
+            <br>
+            <button onclick="checkCode()">Unlock</button>
+            <div id="error"></div>
+        </div>
+    </div>
+
+    <!-- التسجيل -->
+    <div class="recording-section">
+        <div class="recording-btn" onclick="openAudio()">
+            Unknown Recording
+        </div>
+    </div>
+
+</div>
+
+<!-- DARK CASES -->
+<div class="dark-page" id="darkPage">
+    <button class="back-btn" onclick="goBack()">Back</button>
+    <div class="dark-bg-text">DARK CASES</div>
+</div>
+
+<script>
+function checkCode() {
+    let code = document.getElementById("codeInput").value;
+
+    if(code === "27911") {
+        document.getElementById("mainPage").style.display = "none";
+        document.getElementById("darkPage").style.display = "block";
+    } else {
+        document.getElementById("error").innerText = "Wrong Code";
+    }
+}
+
+function openAudio() {
+    // يفتح الصوت بصفحة جديدة (مضمون يشتغل)
+    window.open("https://limewire.com/d/yrjhh#dnSzrqzGkU", "_blank");
+}
+
+function goBack() {
+    document.getElementById("darkPage").style.display = "none";
+    document.getElementById("mainPage").style.display = "flex";
+}
+
+/* منع أدوات المطور */
+document.addEventListener('keydown', function(e) {
+    if (e.key === "F12") {
+        e.preventDefault();
+    }
+});
+</script>
+
+</body>
+</html>
